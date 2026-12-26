@@ -1,0 +1,54 @@
+SimBlip 1.0 — Golpe de gas y embrague automáticos para simuladores
+====================================================================
+
+QUÉ HACE
+  • Golpe de gas al reducir (auto-blip).
+  • Embrague al subir (auto-embrague).
+  • Las dos cosas a la vez.
+  Extras opcionales: embrague también al reducir, corte de gas al subir,
+  cambios sincronizados por vJoy, botón del volante para activar/pausar,
+  perfiles por simulador o coche.
+
+POR QUÉ ES RÁPIDO
+  • Lee el volante por Raw Input: cada informe USB se procesa en cuanto llega,
+    sin sondeo y sin esperar al juego.
+  • Hilo de tiempo real con prioridad crítica, temporizador de alta resolución
+    y precompilación del código al arrancar.
+  • Medido con un volante MOZA R12 a 1000 informes/s:
+      - reacción a la leva: unos 0,05–0,07 ms con levas reales
+      - fin del golpe/embrague/cambio: a centésimas de milisegundo del tiempo
+        pedido (pulsaciones simuladas)
+      - consumo: ~2 % de un núcleo, 42 MB de RAM
+
+LO QUE NECESITAS
+  • Windows 10 u 11 (64 bits). .NET Framework 4.8 ya viene con Windows.
+  • vJoy 2.2 o superior (mando virtual gratuito por el que el juego recibe el
+    gas y el embrague). Descárgalo desde el botón «Descargar vJoy (web)» del
+    programa: https://github.com/BrunnerInnovation/vJoy/releases
+
+PUESTA EN MARCHA (resumen; la guía completa está en la página «Ayuda»)
+  1. Instala vJoy (dispositivo 1 con ejes X e Y y 8 botones, que es lo que trae
+     por defecto).
+  2. Abre SimBlip.exe → «Controles» → «Detectar» en cada leva y en los pedales.
+  3. En el juego: acelerador = vJoy eje X, embrague = vJoy eje Y;
+       dirección, freno, FFB y levas = tu volante.
+     Para calibrar, activa en «vJoy y juego» el modo asignación: la leva de
+     subir mueve el gas de vJoy y la de bajar el embrague. No pises esos
+     pedales, o el juego puede quedarse con el pedal físico.
+     Desactiva el auto-blip y el auto-embrague del propio juego.
+  4. Elige el modo en «Panel» y ajusta intensidad y duración.
+  SimBlip tiene que estar abierto mientras juegas. Al cerrarlo deja el gas
+  y el embrague a 0.
+  Si dice que vJoy lo usa otro programa (por ejemplo MOZA Racing Lab), cierra
+  ese programa o abre SimBlip antes.
+
+ARCHIVOS
+  SimBlip.exe       el programa (no necesita instalación)
+  src\              código fuente C#
+  build.ps1         recompila SimBlip.exe con el compilador que trae Windows
+  make_icon.ps1     genera el icono
+  Perfiles y registro: %APPDATA%\SimBlip\
+
+DIAGNÓSTICO (opcional, desde PowerShell en esta carpeta)
+  .\SimBlip.exe --diag diagnostico.txt    lista volantes/pedales, ejes y vJoy
+  .\SimBlip.exe --selftest autotest.txt   mide los tiempos con cambios simulados
